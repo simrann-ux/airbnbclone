@@ -2,8 +2,8 @@ import type { Metadata } from 'next';
 import { AppProvider } from '@/components/AppProvider';
 import './globals.css';
 export const metadata: Metadata = {
-  title: 'Airbnb · Holiday rentals, cabins, beach houses & more',
-  description: 'Find your next favourite place. Explore beautiful homes across India in this educational Airbnb marketplace demo.',
+  title: 'StayScape · Educational Home-Sharing Marketplace Demo',
+  description: 'Educational full-stack home-sharing marketplace demo exploring stays across India. Not affiliated with Airbnb.',
   icons: { icon: '/icon.svg' },
 };
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
