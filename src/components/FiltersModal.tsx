@@ -1,0 +1,13 @@
+'use client';
+import { useState } from 'react';
+import { Check, House, Building2, Trees } from 'lucide-react';
+import { EMPTY_FILTERS, Filters } from '@/lib/types';
+import { Modal } from './Modal';
+export default function FiltersModal({ value, onApply, onClose }: { value: Filters; onApply: (filters: Filters) => void; onClose: () => void }) {
+  const [draft, setDraft] = useState<Filters>({ ...value, amenities: [...value.amenities] });
+  const [error, setError] = useState('');
+  return <Modal title="Filters" onClose={onClose}><div className="filter-content"><section><h3>Price range</h3><p className="muted">Nightly prices before fees and taxes</p><div className="field-grid"><label className="form-field">Minimum<input className="form-input" type="number" min="0" placeholder="₹ 0" value={draft.min_price} onChange={e => setDraft({ ...draft, min_price: e.target.value })}/></label><label className="form-field">Maximum<input className="form-input" type="number" min="0" placeholder="Any price" value={draft.max_price} onChange={e => setDraft({ ...draft, max_price: e.target.value })}/></label></div></section>
+    <section><h3>Property type</h3><div className="property-choices">{[{ label: 'House', icon: House }, { label: 'Apartment', icon: Building2 }, { label: 'Villa', icon: House }, { label: 'Cabin', icon: Trees }].map(({ label, icon: Icon }) => <button key={label} className={draft.property_type === label ? 'chosen' : ''} onClick={() => setDraft({ ...draft, property_type: draft.property_type === label ? '' : label })}><Icon size={26}/><strong>{label}</strong></button>)}</div></section>
+    <section><h3>Amenities</h3><p className="muted">The little things that make a stay special</p><div className="amenity-checkboxes">{['Wifi', 'Kitchen', 'Pool', 'Free parking', 'Air conditioning', 'Washer', 'TV', 'Hot tub'].map(item => <label key={item}><input type="checkbox" checked={draft.amenities.includes(item)} onChange={e => setDraft({ ...draft, amenities: e.target.checked ? [...draft.amenities, item] : draft.amenities.filter(a => a !== item) })}/><span className="custom-checkbox">{draft.amenities.includes(item) && <Check size={16}/>}</span>{item}</label>)}</div></section>
+    {error && <p className="error-banner">{error}</p>}</div><div className="modal-actions"><button className="text-button" onClick={() => { setDraft({ ...EMPTY_FILTERS, amenities: [] }); setError(''); }}>Clear all</button><button className="black-button" onClick={() => { if (draft.min_price && draft.max_price && Number(draft.min_price) > Number(draft.max_price)) { setError('Maximum price must be greater than the minimum.'); return; } onApply(draft); onClose(); }}>Show homes</button></div></Modal>;
+}
